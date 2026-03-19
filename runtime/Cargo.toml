@@ -1,0 +1,10 @@
+[package]
+name = "runtime"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+wasi-common = "30.0.2"
+wasmtime = "30.0.2"
+wasmtime-wasi-threads = "30.0.2"
+wasmtime-socket = {path = "../wasmtime-socket"}
