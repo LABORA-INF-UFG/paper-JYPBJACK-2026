@@ -26,6 +26,35 @@ The goal is to provide a **robust and efficient platform for real-time network p
 
 ---
 
+## Wasm Architecture and Operation
+
+<p align="center">
+  <img src="figs/arch.png" alt="Wasm-based dApp architecture" width="700"/><br>
+  <em>Figure: Our architecture to secure the operation of dApps deployed on the RAN functions, leveraging Wasm to provide isolation and deterministic performance, while running on top of existing frameworks for creating dApps.</em>
+</p>
+
+The Wasm architecture consists of three key components: the module, the runtime, and the host environment, as illustrated in the top portion of the figure. Together, these components define a layered execution model that enables secure, portable, and controlled execution of dApps within the O-RAN system.
+
+The Wasm module represents the deployable unit of a dApp and encapsulates its business logic, internal state, and configuration procedures. As shown in the figure, each module includes elements such as setup and configuration routines, an E3 manager, and the dApp-specific control logic. The module is a portable binary format that is independent of the underlying hardware and operating system, enabling consistent execution across heterogeneous O-Cloud environments. Importantly, modules do not have direct access to system resources. Instead, they expose and consume functionalities strictly through a well-defined interface, which specifies the functions they export to and import from the host. This design enforces a clear separation between application logic and system-level capabilities, while also enabling safe interaction with external components such as the Near-RT RIC and RAN functions.
+
+The Wasm runtime is responsible for loading, validating, instantiating, and executing Wasm modules inside a secure sandbox. It ensures that each module runs in an isolated execution context with its own linear memory space, preventing unintended interference between co-located dApps. As illustrated in the figure, it acts as the bridge between the Wasm module and the underlying system, providing controlled access to external resources and domain-specific capabilities. It defines the set of host functions that modules are allowed to invoke, including not only generic system services such as networking, file I/O, and timers, but also O-RAN-specific interfaces exposed through the E3 API layer. As shown in the figure, the runtime integrates with the E3 agent, enabling dApps to interact with RAN functions by exposing metrics (e.g., RAN measurements and IQ samples) and allowing control actions (e.g., modifying RAN parameters or dApp configurations). Therefore, the Wasm runtime serves as a policy enforcement layer and a resource manager, governing access control, authentication, and authorization, while also regulating resource utilization to ensure fairness and system stability.
+
+From a system perspective, these components collectively enable a clean separation of concerns: modules focus on application logic, and the runtime ensures safe, deterministic execution while mediating all interactions with external systems. This architecture allows Wasm-based dApps to be deployed without introducing additional RIC layers, while still providing strong isolation, portability, and fine-grained control over resource access, making it well-suited for real-time and multi-tenant O-RAN environments.
+
+## Coexistence of Multiple Wasm-based Applications
+
+When a Wasm module is deployed, the runtime binds it to the host functions. All module external interactions, e.g., message reception, control command issuance, or measurement storage, must cross these predefined interfaces. These interfaces can enforce strict capability-based isolation, allowing the runtime to impose access policies on modules, sockets, files, or system calls. In the current implementation, we decided not to implement any access control, leaving this for future work.
+
+In the architecture shown in the figure, this interaction follows a well-defined execution flow. Each dApp, encapsulated as a Wasm module within the sandbox, executes its business logic and communicates with the E3 Agent via network I/O capabilities exposed by the runtime. Initially, the dApp performs a setup and configuration phase through its E3 Manager, issuing E3 Setup and Subscription requests to register with the E3 Agent. Once registered, the dApp enters its control loop, where it continuously receives RAN measurements (e.g., metrics and IQ samples), processes them within its isolated execution context, and generates control, report, or query messages.
+
+All communication between the dApp and the RAN functions is mediated by the E3 Agent, which acts as the central coordination point. The E3 Agent translates dApp-level operations into actions on the underlying RAN functions, such as modifying control parameters or exposing measurements. At the same time, it enables interaction with external entities, such as xApps in the Near-RT RIC, through the E2 Termination, effectively bridging real-time dApps with higher-level control loops. This design ensures that dApps do not directly interact with RAN internals, but instead operate through a controlled and observable interface.
+
+From a system perspective, the Wasm runtime exposes only a minimal set of capabilities required for this interaction, primarily network I/O and timing primitives. This is sufficient because all domain-specific functionality, such as accessing RAN metrics or issuing control commands, is abstracted through the E3 interface and handled externally by the E3 Agent. As a result, Wasm modules remain lightweight and self-contained, requiring only the necessary dependencies (e.g., ASN.1 encoding/decoding libraries) to interpret and generate protocol messages.
+
+To prevent resource exhaustion from individual modules, Wasm incorporates execution metering, known as gas, to track instruction counts and constrain each module’s execution time or computational cost. In practice, this enables fine-grained control over CPU usage, allowing the runtime to assign execution budgets to each dApp and suspend execution when limits are exceeded. As demonstrated in the paper, this mechanism effectively mitigates the impact of misbehaving or malicious dApps, preventing them from monopolizing shared resources.
+
+Together, these mechanisms enable multiple dApps to run concurrently within the same RAN function while preserving strong isolation, fault containment, and predictable performance. By combining capability-based access control, mediated communication through the E3 Agent, and fine-grained resource metering, the architecture ensures that third-party applications can safely participate in real-time control loops without compromising the stability or security of the underlying RAN system.
+
 ## Tested environment
 
 The implementation has been tested with the following environment:
@@ -221,6 +250,8 @@ cd runtime
 ```
 
 For more information on how to build the OAI enviroment, please refer to: https://openrangym.com/tutorials/dapps-oai
+
+More specifically, please refer to the steps “Setting Up the gNB” and “Running the Example”.
 
 ## Citation
 
