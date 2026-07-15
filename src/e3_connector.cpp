@@ -9,12 +9,9 @@
 #include "net.h"
 #include "dapp.hpp"
 
-#define SETUP_ENDPOINT    "172.22.0.25:9990"
-#define INBOUND_ENDPOINT  "172.22.0.40:9991"
-#define OUTBOUND_ENDPOINT "172.22.0.25:9999"
-//#define SETUP_ENDPOINT    "127.0.0.1:9990"
-//#define INBOUND_ENDPOINT  "127.0.0.1:9991"
-//#define OUTBOUND_ENDPOINT "127.0.0.1:9999"
+#define SETUP_ENDPOINT    "127.0.0.1:9990"
+#define INBOUND_ENDPOINT  "127.0.0.1:9991"
+#define OUTBOUND_ENDPOINT "127.0.0.1:9999"
 
 std::string to_string(E3LinkLayer link_layer) {
     switch (link_layer) {
