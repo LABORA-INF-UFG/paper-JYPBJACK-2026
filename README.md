@@ -253,6 +253,8 @@ For more information on how to build the OAI enviroment, please refer to: https:
 
 More specifically, please refer to the steps “Setting Up the gNB” and “Running the Example”.
 
+Also, please note that our Wasm-based dApp utilizes the [Nokia's ASN.1 compiler](https://github.com/nokia/asn1c), while the OAI enviroment from OpenRAN Gym may use a different version.
+
 ## Citation
 
 Please do not forget to cite our paper! :)
