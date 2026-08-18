@@ -2,7 +2,7 @@
 
 This repository contains the implementation associated with the research paper:
 
-> **Enabling Real-Time Programmability for RAN Functions: A Wasm-Based Approach for Robust and High-Performance dApps**
+> **Enabling Real-Time Programmability for RAN Functions: A Wasm-Based Approach for Isolated and Deterministic dApps**
 
 **Authors:**
 João Paulo Esper, Yure Freitas, Pedro Souza, Bruno Silvestre, João F. Santos, Alexandre Huff, Cristiano Both, Kleber Cardoso
