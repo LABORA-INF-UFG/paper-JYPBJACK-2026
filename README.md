@@ -13,7 +13,7 @@ João Paulo Esper, Yure Freitas, Pedro Souza, Bruno Silvestre, João F. Santos, 
 
 ## Overview
 
-This project implements a **WebAssembly (Wasm)-based framework for programmable RAN functions**, enabling the deployment of **high-performance distributed applications (dApps)** directly within the network infrastructure.
+This project implements a **WebAssembly (Wasm)-based framework for programmable RAN functions**, enabling the deployment of **isolated and deterministic distributed applications (dApps)** directly within the network infrastructure.
 
 The system leverages:
 
